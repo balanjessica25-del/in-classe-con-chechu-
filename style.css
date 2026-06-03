@@ -1,0 +1,722 @@
+/* Stili Generali e Reset */
+:root {
+    --fuchsia-base: #d80064;
+    --fuchsia-dark: #7a0035;
+    --fuchsia-light: #ff3399;
+    --fuchsia-deep: #2e0014;
+    --gold-bright: #ffe066;
+    --gold-metallic: linear-gradient(135deg, #ffe066 0%, #f5af19 50%, #e65c00 100%);
+    --gold-tassel: linear-gradient(to right, #ffd700, #b8860b, #ffd700);
+    --gold-text-shadow: 
+        0 1px 0 #ccaa00, 
+        0 2px 0 #b39500, 
+        0 3px 0 #998000, 
+        0 4px 0 #806a00, 
+        0 5px 0 #665500, 
+        0 6px 1px rgba(0,0,0,.3), 
+        0 0 5px rgba(0,0,0,.2), 
+        0 1px 3px rgba(0,0,0,.5), 
+        0 3px 5px rgba(0,0,0,.4), 
+        0 5px 10px rgba(0,0,0,.5), 
+        0 10px 10px rgba(0,0,0,.4);
+    
+    --chalk-font: 'Caveat', cursive;
+    --main-font: 'Quicksand', sans-serif;
+    --title-font: 'Cinzel', serif;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    -webkit-tap-highlight-color: transparent;
+}
+
+body {
+    background-color: #0b0711;
+    font-family: var(--main-font);
+    color: #fff;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    overflow: hidden;
+}
+
+/* Contenitore di gioco in formato verticale (Mobile) */
+#game-viewport {
+    position: relative;
+    width: 100vw;
+    height: 100vh;
+    max-width: 480px;
+    max-height: 960px;
+    background-color: #0e0716;
+    overflow: hidden;
+    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.7);
+    border-radius: 0;
+    display: flex;
+    flex-direction: column;
+}
+
+@media (min-width: 480px) {
+    #game-viewport {
+        height: 92vh;
+        border-radius: 24px;
+        border: 4px solid rgba(255, 255, 255, 0.08);
+    }
+}
+
+/* Glitter Canvas */
+#glitter-canvas-container {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 15;
+}
+
+#glitter-canvas {
+    width: 100%;
+    height: 100%;
+    display: block;
+}
+
+.hidden {
+    display: none !important;
+}
+
+/* ==========================================================================
+   1. SCHERMATA DEL SIPARIO (Velluto Realistico)
+   ========================================================================== */
+#curtain-screen {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 10;
+    overflow: hidden;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* Mantovana superiore del teatro */
+.curtain-valance {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 60px;
+    background: 
+        radial-gradient(ellipse at bottom, transparent 60%, rgba(0,0,0,0.4) 100%),
+        linear-gradient(to bottom, var(--fuchsia-base) 0%, var(--fuchsia-dark) 90%, #ffd700 95%, #b8860b 100%);
+    box-shadow: 0 5px 15px rgba(0,0,0,0.6);
+    border-bottom: 2px solid var(--gold-bright);
+    z-index: 4;
+}
+
+/* Tende del Sipario */
+.curtain-part {
+    position: absolute;
+    top: 0;
+    width: 50%;
+    height: 100%;
+    background: 
+        /* Piega verticale ombreggiata e realistica del velluto */
+        linear-gradient(90deg, 
+            rgba(0, 0, 0, 0.6) 0%, 
+            rgba(255, 255, 255, 0.08) 12%, 
+            rgba(0, 0, 0, 0.5) 25%, 
+            rgba(255, 255, 255, 0.12) 38%, 
+            rgba(0, 0, 0, 0.65) 50%, 
+            rgba(255, 255, 255, 0.08) 62%, 
+            rgba(0, 0, 0, 0.5) 75%, 
+            rgba(255, 255, 255, 0.1) 88%, 
+            rgba(0, 0, 0, 0.6) 100%
+        ),
+        radial-gradient(circle at 50% 40%, var(--fuchsia-light) 0%, var(--fuchsia-base) 60%, var(--fuchsia-dark) 100%);
+    background-size: 60px 100%, 100% 100%;
+    box-shadow: inset 0 0 80px rgba(0, 0, 0, 0.8);
+    transition: transform 2s cubic-bezier(0.77, 0, 0.175, 1);
+    z-index: 1;
+}
+
+.left-curtain {
+    left: 0;
+    transform-origin: left center;
+    border-right: 2px solid var(--gold-bright);
+    box-shadow: 8px 0 30px rgba(0,0,0,0.7), inset -15px 0 20px rgba(0,0,0,0.5);
+}
+
+.right-curtain {
+    right: 0;
+    transform-origin: right center;
+    border-left: 2px solid var(--gold-bright);
+    box-shadow: -8px 0 30px rgba(0,0,0,0.7), inset 15px 0 20px rgba(0,0,0,0.5);
+}
+
+/* Nappe dorate per legare il sipario */
+.curtain-tassel {
+    position: absolute;
+    bottom: 25%;
+    width: 25px;
+    height: 90px;
+    background: var(--gold-tassel);
+    border-radius: 5px;
+    box-shadow: 0 5px 10px rgba(0,0,0,0.5);
+    border: 1px solid rgba(255,255,255,0.2);
+    z-index: 3;
+}
+
+.curtain-tassel.left {
+    right: 10px;
+    border-radius: 50% 0 5px 5px;
+}
+
+.curtain-tassel.right {
+    left: 10px;
+    border-radius: 0 50% 5px 5px;
+}
+
+/* Movimento di apertura sipario */
+#curtain-screen.opened .left-curtain {
+    transform: translateX(-100%) scaleX(0.2);
+}
+
+#curtain-screen.opened .right-curtain {
+    transform: translateX(100%) scaleX(0.2);
+}
+
+#curtain-screen.opened .curtain-content {
+    opacity: 0;
+    pointer-events: none;
+    transform: translateY(-40px) scale(0.92);
+}
+
+#curtain-screen.opened .curtain-valance {
+    transform: translateY(-60px);
+    transition: transform 1.2s 0.3s ease-in-out;
+}
+
+/* Contenuto del sipario */
+.curtain-content {
+    position: relative;
+    z-index: 2;
+    text-align: center;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    height: 100%;
+    transition: opacity 0.8s ease, transform 0.8s ease;
+    margin-top: 20px;
+}
+
+.header-decoration {
+    margin-bottom: 15px;
+}
+
+.gold-star {
+    color: var(--gold-bright);
+    font-size: 1.8rem;
+    text-shadow: 0 0 8px rgba(255, 215, 0, 0.7);
+    margin: 0 5px;
+    display: inline-block;
+}
+
+.gold-star.big {
+    font-size: 2.6rem;
+    animation: spin-star 8s infinite linear;
+}
+
+/* Titolo Dorato Metallico 3D */
+.golden-title {
+    font-family: var(--title-font);
+    font-size: 2rem;
+    font-weight: 900;
+    line-height: 1.25;
+    text-transform: uppercase;
+    background: var(--gold-metallic);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    filter: drop-shadow(0px 2px 3px rgba(0, 0, 0, 0.9));
+    text-shadow: var(--gold-text-shadow);
+    margin-bottom: 25px;
+    letter-spacing: 2px;
+}
+
+.golden-title .highlight {
+    font-size: 2.3rem;
+    display: block;
+    margin-top: 8px;
+    background: linear-gradient(135deg, #ffffff 0%, #ffe066 30%, #f5af19 70%, #ffffff 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+/* ==========================================================================
+   2. SCHERMO DI CONFIGURAZIONE (Classe & Difficoltà)
+   ========================================================================== */
+.setup-card {
+    background: rgba(20, 10, 30, 0.45);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: 20px;
+    width: 90%;
+    max-width: 380px;
+    padding: 20px;
+    margin-bottom: 35px;
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+}
+
+.setup-row {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    text-align: left;
+}
+
+.setup-label {
+    font-size: 0.85rem;
+    font-weight: 700;
+    color: rgba(255, 255, 255, 0.7);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    padding-left: 4px;
+}
+
+.setup-group {
+    display: flex;
+    gap: 8px;
+    width: 100%;
+}
+
+.setup-btn {
+    font-family: var(--main-font);
+    flex-grow: 1;
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    background: rgba(255, 255, 255, 0.05);
+    color: #fff;
+    padding: 10px 5px;
+    border-radius: 10px;
+    cursor: pointer;
+    font-size: 0.95rem;
+    font-weight: 700;
+    transition: all 0.2s ease;
+    text-align: center;
+}
+
+.setup-btn:hover {
+    background: rgba(255, 255, 255, 0.1);
+    border-color: rgba(255, 255, 255, 0.3);
+}
+
+.setup-btn.active {
+    background: var(--gold-metallic);
+    color: #331a00;
+    border-color: var(--gold-bright);
+    box-shadow: 0 0 15px rgba(255, 215, 0, 0.4);
+}
+
+/* Bottone di Inizio */
+.play-btn {
+    font-family: var(--main-font);
+    font-size: 1.3rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    color: #2a0c00;
+    background: var(--gold-metallic);
+    border: none;
+    border-radius: 50px;
+    padding: 14px 40px;
+    cursor: pointer;
+    box-shadow: 
+        0 5px 0 #a67c00,
+        0 12px 20px rgba(255, 215, 0, 0.35),
+        inset 0 2px 2px rgba(255,255,255,0.5);
+    transition: all 0.1s ease-out;
+    letter-spacing: 1px;
+    position: relative;
+    overflow: hidden;
+}
+
+.play-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 
+        0 7px 0 #a67c00,
+        0 16px 25px rgba(255, 215, 0, 0.45),
+        inset 0 2px 2px rgba(255,255,255,0.5);
+}
+
+.play-btn:active {
+    transform: translateY(3px);
+    box-shadow: 
+        0 2px 0 #a67c00,
+        0 4px 8px rgba(255, 215, 0, 0.3);
+}
+
+/* ==========================================================================
+   3. SCHERMATA DEL QUIZ (AULA CON GRADIENTE MORBIDO)
+   ========================================================================== */
+#quiz-screen {
+    width: 100%;
+    height: 100%;
+    position: absolute;
+    top: 0;
+    left: 0;
+    z-index: 5;
+}
+
+.classroom-bg {
+    width: 100%;
+    height: 100%;
+    background: radial-gradient(circle at center, #1b0f24 0%, #08030c 100%);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 20px;
+}
+
+.blackboard-frame {
+    background: #5d4037; /* Legno scuro realistico per cornice */
+    padding: 10px;
+    border-radius: 16px;
+    box-shadow: 
+        0 12px 24px rgba(0,0,0,0.7),
+        inset 0 2px 4px rgba(255,255,255,0.15),
+        inset 0 -2px 4px rgba(0,0,0,0.6);
+    margin-top: 15px;
+}
+
+.blackboard {
+    background-color: #12221b; /* Ardesia scura realistica */
+    background-image: 
+        radial-gradient(rgba(255,255,255,0.015) 1px, transparent 0),
+        linear-gradient(to bottom, #112019, #15271f);
+    background-size: 15px 15px, 100% 100%;
+    border-radius: 8px;
+    padding: 18px;
+    min-height: 230px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    position: relative;
+    box-shadow: inset 0 0 35px rgba(0, 0, 0, 0.85);
+}
+
+/* Aloni di gesso cancellato sfocati sul fondo */
+.blackboard::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: 
+        radial-gradient(circle at 25% 75%, rgba(255, 255, 255, 0.04) 0%, transparent 40%),
+        radial-gradient(circle at 75% 25%, rgba(255, 255, 255, 0.03) 0%, transparent 45%);
+    pointer-events: none;
+    border-radius: 8px;
+}
+
+.quiz-progress {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    z-index: 2;
+}
+
+.progress-meta {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.8rem;
+    font-weight: 700;
+    color: rgba(255, 255, 255, 0.5);
+    text-transform: uppercase;
+    letter-spacing: 0.8px;
+}
+
+#classroom-info {
+    color: var(--gold-bright);
+}
+
+.progress-bar-container {
+    width: 100%;
+    height: 5px;
+    background: rgba(255, 255, 255, 0.08);
+    border-radius: 3px;
+    overflow: hidden;
+}
+
+#progress-bar-fill {
+    height: 100%;
+    width: 0%;
+    background: var(--gold-bright);
+    box-shadow: 0 0 8px var(--gold-bright);
+    transition: width 0.4s cubic-bezier(0.25, 0.8, 0.25, 1);
+}
+
+.question-container {
+    flex-grow: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 15px 0;
+    z-index: 2;
+}
+
+#question-text {
+    font-family: var(--chalk-font);
+    font-size: 1.65rem;
+    line-height: 1.4;
+    color: #f0f0e8;
+    text-align: center;
+    text-shadow: 0 0 3px rgba(255,255,255,0.3);
+    word-break: break-word;
+}
+
+/* Opzioni di risposta */
+.options-container {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-bottom: 20px;
+    z-index: 2;
+}
+
+.option-btn {
+    font-family: var(--main-font);
+    font-size: 1.05rem;
+    font-weight: 700;
+    color: rgba(255,255,255,0.9);
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: 14px;
+    padding: 15px 20px;
+    cursor: pointer;
+    text-align: left;
+    transition: all 0.2s cubic-bezier(0.25, 0.8, 0.25, 1);
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
+}
+
+.option-btn:hover {
+    background: rgba(255, 255, 255, 0.08);
+    border-color: var(--fuchsia-light);
+    transform: translateY(-2px);
+    box-shadow: 0 6px 15px rgba(255, 0, 127, 0.12);
+}
+
+.option-btn:active {
+    transform: translateY(1px);
+}
+
+.option-btn.correct-choice {
+    background: rgba(46, 125, 50, 0.25) !important;
+    border-color: #4caf50 !important;
+    color: #a5d6a7 !important;
+    box-shadow: 0 0 15px rgba(76, 175, 80, 0.25) !important;
+}
+
+.option-btn.wrong-choice {
+    background: rgba(198, 40, 40, 0.25) !important;
+    border-color: #ef5350 !important;
+    color: #ef9a9a !important;
+    box-shadow: 0 0 15px rgba(239, 83, 80, 0.25) !important;
+}
+
+/* Overlay Feedback */
+#feedback-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(8, 3, 12, 0.65);
+    backdrop-filter: blur(5px);
+    -webkit-backdrop-filter: blur(5px);
+    z-index: 10;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    opacity: 0;
+    transition: opacity 0.2s ease-out;
+}
+
+#feedback-overlay:not(.hidden) {
+    opacity: 1;
+}
+
+#feedback-text {
+    font-size: 2.8rem;
+    font-weight: 900;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    text-align: center;
+    transform: scale(0.6);
+    transition: transform 0.25s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+#feedback-overlay.correct-anim #feedback-text {
+    color: #4caf50;
+    text-shadow: 0 0 25px rgba(76, 175, 80, 0.7);
+    transform: scale(1.15);
+    animation: float-up 0.5s ease-out;
+}
+
+#feedback-overlay.wrong-anim #feedback-text {
+    color: #ef5350;
+    text-shadow: 0 0 25px rgba(239, 83, 80, 0.7);
+    transform: scale(1.15);
+    animation: shake-error 0.5s ease-in-out;
+}
+
+/* ==========================================================================
+   4. PAGELLA FINALE
+   ========================================================================== */
+#result-screen {
+    width: 100%;
+    height: 100%;
+    position: absolute;
+    top: 0;
+    left: 0;
+    background: radial-gradient(circle at center, #190a26 0%, #050208 100%);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    z-index: 8;
+}
+
+.report-card {
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 24px;
+    width: 100%;
+    padding: 30px 24px;
+    text-align: center;
+    backdrop-filter: blur(15px);
+    -webkit-backdrop-filter: blur(15px);
+    box-shadow: 0 20px 45px rgba(0, 0, 0, 0.6);
+    animation: slide-up-card 0.55s cubic-bezier(0.175, 0.885, 0.32, 1.15) forwards;
+}
+
+.report-title {
+    font-family: var(--title-font);
+    font-size: 1.7rem;
+    color: var(--gold-bright);
+    text-shadow: 0 2px 4px rgba(0,0,0,0.5);
+    text-transform: uppercase;
+}
+
+.report-divider {
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--fuchsia-light), var(--gold-bright), var(--fuchsia-light), transparent);
+    margin: 18px 0;
+}
+
+.report-stats {
+    display: flex;
+    justify-content: space-around;
+    margin-bottom: 25px;
+}
+
+.stat-item {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.stat-label {
+    font-size: 0.8rem;
+    color: rgba(255, 255, 255, 0.45);
+    text-transform: uppercase;
+    letter-spacing: 0.8px;
+}
+
+.stat-value {
+    font-size: 2rem;
+    font-weight: 700;
+}
+
+#correct-count {
+    color: #4caf50;
+}
+
+#wrong-count {
+    color: #ef5350;
+}
+
+.grade-container {
+    background: rgba(216, 0, 100, 0.08);
+    border: 1px dashed rgba(255, 215, 0, 0.4);
+    border-radius: 14px;
+    padding: 12px;
+    margin-bottom: 18px;
+}
+
+.grade-label {
+    display: block;
+    font-size: 0.82rem;
+    color: rgba(255,255,255,0.6);
+    margin-bottom: 4px;
+}
+
+#result-meta {
+    color: var(--gold-bright);
+    font-weight: 700;
+}
+
+#final-grade {
+    font-family: var(--title-font);
+    font-size: 2rem;
+    font-weight: 900;
+    color: var(--gold-bright);
+    text-shadow: 0 2px 6px rgba(255, 215, 0, 0.35);
+    display: block;
+    margin-top: 4px;
+}
+
+#grade-comment {
+    font-size: 1rem;
+    font-style: italic;
+    color: rgba(255, 255, 255, 0.8);
+    margin-bottom: 30px;
+    line-height: 1.35;
+}
+
+.retry-btn {
+    width: 100%;
+}
+
+/* ==========================================================================
+   5. KEYFRAME ANIMAZIONI
+   ========================================================================== */
+@keyframes spin-star {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+@keyframes float-up {
+    0% { transform: scale(0.6) translateY(15px); }
+    100% { transform: scale(1.15) translateY(0); }
+}
+
+@keyframes shake-error {
+    0%, 100% { transform: translateX(0) scale(1.15); }
+    20%, 60% { transform: translateX(-8px) scale(1.15); }
+    40%, 80% { transform: translateX(8px) scale(1.15); }
+}
+
+@keyframes slide-up-card {
+    0% { transform: translateY(60px); opacity: 0; }
+    100% { transform: translateY(0); opacity: 1; }
+}

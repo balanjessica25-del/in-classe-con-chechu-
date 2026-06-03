@@ -1,0 +1,15 @@
+{
+  "name": "in-classe-con-chechu",
+  "version": "1.0.0",
+  "description": "Videogioco quiz mobile-first di matematica per il liceo scientifico con sipario glitterato rosa e scritte dorate.",
+  "main": "index.html",
+  "scripts": {
+    "dev": "npx http-server -p 8080"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "devDependencies": {
+    "http-server": "^14.1.1"
+  }
+}

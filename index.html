@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>In Classe con Chechu</title>
+    <!-- Google Fonts: Cinzel (titoli dorati) e Quicksand (giocoso/scolastico), Caveat (gessetto) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;900&family=Quicksand:wght@500;700&family=Caveat:wght@700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div id="game-viewport">
+        <!-- Canvas per le particelle glitter ultra-realistiche -->
+        <div id="glitter-canvas-container">
+            <canvas id="glitter-canvas"></canvas>
+        </div>
+
+        <!-- SCHERMATA DEL SIPARIO -->
+        <div id="curtain-screen">
+            <!-- Mantovana superiore per maggiore realismo -->
+            <div class="curtain-valance"></div>
+            <!-- Tende fisiche -->
+            <div class="curtain-part left-curtain">
+                <div class="curtain-tassel left"></div>
+            </div>
+            <div class="curtain-part right-curtain">
+                <div class="curtain-tassel right"></div>
+            </div>
+            
+            <div class="curtain-content">
+                <div class="header-decoration">
+                    <span class="gold-star">✦</span>
+                    <span class="gold-star big">✦</span>
+                    <span class="gold-star">✦</span>
+                </div>
+                <h1 class="golden-title">GIOCA A<br><span class="highlight">'IN CLASSE CON CHECHU'</span></h1>
+                
+                <!-- PANNELLO SELEZIONE CLASSE & DIFFICOLTÀ (Glassmorphism) -->
+                <div class="setup-card">
+                    <div class="setup-row">
+                        <span class="setup-label">Classe (Liceo):</span>
+                        <div class="setup-group" id="class-group">
+                            <button class="setup-btn active" data-value="1">1ª</button>
+                            <button class="setup-btn" data-value="2">2ª</button>
+                            <button class="setup-btn" data-value="3">3ª</button>
+                            <button class="setup-btn" data-value="4">4ª</button>
+                            <button class="setup-btn" data-value="5">5ª</button>
+                        </div>
+                    </div>
+                    
+                    <div class="setup-row">
+                        <span class="setup-label">Difficoltà:</span>
+                        <div class="setup-group" id="diff-group">
+                            <button class="setup-btn" data-value="facile">Facile</button>
+                            <button class="setup-btn active" data-value="medio">Medio</button>
+                            <button class="setup-btn" data-value="difficile">Difficile</button>
+                        </div>
+                    </div>
+                </div>
+
+                <button id="start-button" class="play-btn">INIZIA IL QUIZ</button>
+            </div>
+        </div>
+
+        <!-- SCHERMATA DEL QUIZ (AULA DI SCUOLA) -->
+        <div id="quiz-screen" class="hidden">
+            <div class="classroom-bg">
+                <!-- Lavagna scolastica in stile ardesia glassmorphism -->
+                <div class="blackboard-frame">
+                    <div class="blackboard">
+                        <div class="quiz-progress">
+                            <div class="progress-meta">
+                                <span id="classroom-info">Classe 1ª - Medio</span>
+                                <span id="question-number">Domanda 1 di 20</span>
+                            </div>
+                            <div class="progress-bar-container">
+                                <div id="progress-bar-fill"></div>
+                            </div>
+                        </div>
+                        
+                        <div class="question-container">
+                            <p id="question-text">Calcolo in corso...</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Contenitore delle risposte -->
+                <div class="options-container" id="options-container">
+                    <button class="option-btn" data-index="0">Opzione 1</button>
+                    <button class="option-btn" data-index="1">Opzione 2</button>
+                    <button class="option-btn" data-index="2">Opzione 3</button>
+                </div>
+
+                <!-- Overlay feedback (Corretto / No diamine!) -->
+                <div id="feedback-overlay" class="hidden">
+                    <div id="feedback-text">CORRETTO</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- SCHERMATA FINALE (PAGELLA) -->
+        <div id="result-screen" class="hidden">
+            <div class="report-card">
+                <h2 class="report-title">La Tua Pagella</h2>
+                <div class="report-divider"></div>
+                <div class="report-stats">
+                    <div class="stat-item">
+                        <span class="stat-label">Risposte Esatte</span>
+                        <span id="correct-count" class="stat-value">0</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-label">Risposte Errate</span>
+                        <span id="wrong-count" class="stat-value">0</span>
+                    </div>
+                </div>
+                <div class="grade-container">
+                    <span class="grade-label">Valutazione (<span id="result-meta">1ª Classe - Medio</span>):</span>
+                    <span id="final-grade">10 e Lode!</span>
+                </div>
+                <p id="grade-comment">Eccellente! Chechu è fiera di te!</p>
+                <button id="restart-button" class="play-btn retry-btn">GIOCA ANCORA</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
